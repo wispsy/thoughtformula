@@ -26,5 +26,7 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m pip install uv
-      - run: uv build --out-dir dist
+      - run: |
+          python -m pip install --require-hashes --only-binary=:all: -r .ci/bootstrap.txt
+          ev build --backend declared --dist dist .
       - run: python scripts/qualify.py dist
