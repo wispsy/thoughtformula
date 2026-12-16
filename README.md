@@ -1,14 +1,18 @@
-# Thoughtformula 🧠
+<table>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/wispsy/thoughtformula/main/docs/assets/thoughtformula-avatar.png" width="75" alt="Thoughtformula mark" /></td>
+    <td>
+      <h1>Thoughtformula</h1>
+      <a href="https://pypi.org/project/thoughtformula/"><img src="https://img.shields.io/pypi/v/thoughtformula" alt="PyPI version" /></a>
+      <a href="https://pypi.org/project/thoughtformula/"><img src="https://img.shields.io/pypi/pyversions/thoughtformula" alt="Supported Python versions" /></a>
+    </td>
+  </tr>
+</table>
 
 Release candidate **0.3.1**: Bounded inference, deterministic sampling and resumable pretraining used by Thoughtform.
 [Published versions and main development](https://github.com/orgs/wispsy/projects/31) are tracked separately.
 
 > Pure-Python generative Transformer architecture featuring FlashAttention online softmax tiling, vLLM-style Paged KV-Cache, BitNet b1.58 ternary quantization, Grouped Query Attention (GQA), Rotary Positional Embeddings (RoPE), Sparse Mixture of Experts (MoE SwiGLU), LoRA continual learning, Kahneman-Tversky Optimization (KTO), Medusa speculative decoding, persistent binary index (.tfidx), and continuous batching. Built exclusively with Python standard library built-ins.
-
-[![Tests](https://img.shields.io/badge/tests-passing-brightgreen.svg)]()
-[![Python](https://img.shields.io/badge/python-3.12%2B%20%7C%203.14%2B-blue.svg)]()
-[![Dependencies](https://img.shields.io/badge/dependencies-0%20(stdlib%20only)-success.svg)]()
-[![Version](https://img.shields.io/badge/version-0.3.0-orange.svg)]()
 
 ---
 
@@ -37,16 +41,29 @@ Release candidate **0.3.1**: Bounded inference, deterministic sampling and resum
 
 ## Quickstart
 
-```bash
-# Install via pip
-pip install thoughtformula
+```sh
+python -m pip install thoughtformula
+```
 
-# Run CLI directly
+Try the tokenizer in memory on Python 3.12 or later:
+
+```python
+from thoughtformula import BPETokenizer
+
+tokenizer = BPETokenizer()
+tokenizer.train("hello hello world", max_merges=0)
+assert tokenizer.decode(tokenizer.encode("hello")) == "hello"
+```
+
+To run the benchmark or start the interactive REPL:
+
+```sh
 thoughtformula --benchmark
-
-# Or run interactive typewriter REPL
 thoughtformula
 ```
+
+The CLI trains a demonstration model and writes a local checkpoint on first
+use if there is no compatible checkpoint to load.
 
 ### Run from Source
 
