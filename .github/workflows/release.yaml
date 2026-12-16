@@ -25,7 +25,9 @@ jobs:
         with:
           version: '0.13.9'
           python-version: '3.14'
-      - run: uv build --out-dir dist
+      - run: |
+          python -m pip install --require-hashes --only-binary=:all: -r .ci/bootstrap.txt
+          ev build --backend declared --dist dist .
       - name: Validate selected release identity and payload
         env:
           RELEASE_TAG: ${{ github.event.release.tag_name }}

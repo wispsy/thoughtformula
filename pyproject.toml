@@ -45,8 +45,8 @@ Documentation = "https://github.com/wispsy/thoughtformula#readme"
 thoughtformula = "thoughtformula.cli:main"
 
 [build-system]
-requires = ["uv_build>=0.13.6,<0.14.0"]
-build-backend = "uv_build"
+requires = ["evok-build==0.2.0"]
+build-backend = "evok_build.backend"
 
-[tool.uv.build-backend]
+[tool.evok-build]
 source-include = ["tests/**", "scripts/**"]
