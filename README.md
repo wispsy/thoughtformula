@@ -2,9 +2,10 @@
   <tr>
     <td><img src="https://raw.githubusercontent.com/wispsy/thoughtformula/main/docs/assets/thoughtformula-avatar.png" width="75" alt="Thoughtformula mark" /></td>
     <td>
-      <h1>Thoughtformula</h1>
-      <a href="https://pypi.org/project/thoughtformula/"><img src="https://img.shields.io/pypi/v/thoughtformula" alt="PyPI version" /></a>
-      <a href="https://pypi.org/project/thoughtformula/"><img src="https://img.shields.io/pypi/pyversions/thoughtformula" alt="Supported Python versions" /></a>
+      <h1>thoughtformula</h1>
+      <a href="https://github.com/wispsy/thoughtformula/actions/workflows/tests.yml"><img src="https://img.shields.io/badge/CI%20%F0%9F%8D%91-private-blue" alt="CI 🍑 | private" /></a>
+      <a href="https://pypi.org/project/thoughtformula/"><img src="https://img.shields.io/pypi/v/thoughtformula" alt="pypi | version" /></a>
+      <a href="#quickstart"><img src="https://img.shields.io/badge/python-3.12%2B-blue" alt="python | 3.12+" /></a>
     </td>
   </tr>
 </table>
@@ -44,6 +45,9 @@ Release candidate **0.3.1**: Bounded inference, deterministic sampling and resum
 ```sh
 python -m pip install thoughtformula
 ```
+
+In a compatible [Evok](https://github.com/wispsy/evok) project, run
+`ev add thoughtformula` followed by `ev install`.
 
 Try the tokenizer in memory on Python 3.12 or later:
 
