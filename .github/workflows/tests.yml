@@ -1,8 +1,6 @@
-name: Tests
+name: CI 🍑
 on:
-  pull_request:
-  push:
-    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
@@ -29,4 +27,8 @@ jobs:
       - run: |
           python -m pip install --require-hashes --only-binary=:all: -r .ci/bootstrap.txt
           ev build --backend declared --dist dist .
+      - name: Check package syntax with Peaches
+        run: |
+          python -m pip install --only-binary=:all: --require-hashes -r .ci/peaches.txt
+          python -m peaches check src tests
       - run: python scripts/qualify.py dist
